@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《大國擔當：中非合作藍圖》 - 互動教學遊戲</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-card {
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .choice-btn {
+            transition: all 0.2s ease;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .badge-gold { background: linear-gradient(135deg, #FFD700, #FDB931); }
+        .badge-silver { background: linear-gradient(135deg, #C0C0C0, #A9A9A9); }
+        .badge-junior { background: linear-gradient(135deg, #4A90E2, #357ABD); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="app" class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-white mb-2 drop-shadow-lg">《大國擔當：中非合作藍圖》</h1>
+            <p class="text-white text-opacity-90 drop-shadow-md">扮演外交公使，規劃阿扎尼亞 (Azania) 的發展路徑</p>
+        </header>
+
+        <!-- Stats Bar -->
+        <div id="stats-container" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 sticky top-4 z-10">
+            <div class="stat-card p-3 rounded-xl shadow-lg border-b-4 border-yellow-500">
+                <div class="text-xs text-gray-500 mb-1">💰 資金 (Funds)</div>
+                <div class="flex items-center">
+                    <div class="w-full bg-gray-200 h-2 rounded-full mr-2">
+                        <div id="bar-funds" class="progress-bar bg-yellow-500 h-2 rounded-full" style="width: 100%"></div>
+                    </div>
+                    <span id="val-funds" class="font-bold">100</span>
+                </div>
+            </div>
+            <div class="stat-card p-3 rounded-xl shadow-lg border-b-4 border-blue-500">
+                <div class="text-xs text-gray-500 mb-1">🤝 互信 (Trust)</div>
+                <div class="flex items-center">
+                    <div class="w-full bg-gray-200 h-2 rounded-full mr-2">
+                        <div id="bar-trust" class="progress-bar bg-blue-500 h-2 rounded-full" style="width: 20%"></div>
+                    </div>
+                    <span id="val-trust" class="font-bold">20</span>
+                </div>
+            </div>
+            <div class="stat-card p-3 rounded-xl shadow-lg border-b-4 border-green-500">
+                <div class="text-xs text-gray-500 mb-1">📈 發展 (Dev)</div>
+                <div class="flex items-center">
+                    <div class="w-full bg-gray-200 h-2 rounded-full mr-2">
+                        <div id="bar-dev" class="progress-bar bg-green-500 h-2 rounded-full" style="width: 10%"></div>
+                    </div>
+                    <span id="val-dev" class="font-bold">10</span>
+                </div>
+            </div>
+            <div class="stat-card p-3 rounded-xl shadow-lg border-b-4 border-purple-500">
+                <div class="text-xs text-gray-500 mb-1">🌐 形象 (Rep)</div>
+                <div class="flex items-center">
+                    <div class="w-full bg-gray-200 h-2 rounded-full mr-2">
+                        <div id="bar-rep" class="progress-bar bg-purple-500 h-2 rounded-full" style="width: 50%"></div>
+                    </div>
+                    <span id="val-rep" class="font-bold">50</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main id="game-content" class="glass-panel rounded-2xl shadow-2xl p-6 md:p-10 fade-in min-h-[450px]">
+            <div class="text-center py-20">
+                <div class="mb-6 text-5xl">🌍</div>
+                <h2 class="text-2xl font-bold mb-4 text-gray-800">準備好開始您的外交使命了嗎？</h2>
+                <p class="text-gray-600 mb-8 max-w-md mx-auto">您的每一個抉擇都將影響阿扎尼亞人民的未來與中國的國際貢獻。</p>
+                <button onclick="startGame()" class="bg-red-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-red-700 transition-all shadow-lg hover:shadow-red-200">開始外交使命</button>
+            </div>
+        </main>
+
+        <!-- Footer With Designer Name -->
+        <footer class="mt-8 text-center text-white text-opacity-80 drop-shadow-md pb-8">
+            <p class="text-sm mb-2">© 2024 中非合作模擬教學工具 | 核心理念：構建人類命運共同體</p>
+            <p style="font-size: 10pt;" class="font-bold">設計者：Fanny Fan</p>
+        </footer>
+    </div>
+
+    <!-- Modals / Feedback Overlay -->
+    <div id="feedback-overlay" class="fixed inset-0 bg-black bg-opacity-70 hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border-t-8 border-blue-600">
+            <h3 id="feedback-title" class="text-xl font-bold mb-2 text-gray-800 text-center">決策影響報告</h3>
+            <p id="feedback-text" class="text-gray-700 mb-6 leading-relaxed"></p>
+            <div id="feedback-stats" class="text-base md:text-lg font-bold mb-6 flex flex-wrap justify-center items-center gap-1 p-4 bg-gray-50 rounded-xl"></div>
+            <button onclick="closeFeedback()" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 shadow-md">深入下一個階段</button>
+        </div>
+    </div>
+
+    <script>
+        const state = {
+            funds: 100,
+            trust: 20,
+            dev: 10,
+            rep: 50,
+            currentEvent: 0,
+            consecutiveDebtPhases: 0,
+            history: []
+        };
+
+        const events = [
+            {
+                phase: "第一階段：急迫的需求 (1-3年)",
+                title: "阿扎尼亞的基建破局之路",
+                context: "阿扎尼亞雖然蘊藏豐富的銅礦，但基礎設施極其落後。您站在首府郊外，看到運礦的卡車在泥濘不堪、佈滿深坑的土路上艱難爬行，一場大雨就能讓交通癱瘓數週。當地的火車仍是半世紀前的殖民遺物，時速不到20公里。缺乏現代化鐵路，資源無法有效出口，這片富饒的土地被鎖在了貧困之中。",
+                options: [
+                    {
+                        label: "通往明天的路，修建大型鐵路工程",
+                        desc: "提供長期低息貸款，派遣中國企業修建一條連結內陸礦區與深水港的現代化標準軌鐵路。",
+                        time: "5 年",
+                        impact: { funds: -50, trust: 30, dev: 40, rep: -10 },
+                        feedback: "重型機具進場，鐵路在荒原上鋪展開來。阿扎尼亞政府感到極大振奮。然而，龐大的工程量也讓西方媒體開始質疑債務壓力，您需要用成果來證明價值。"
+                    },
+                    {
+                        label: "築起阿扎尼亞的健康與求學夢",
+                        desc: "優先提供小額無償援助，修繕現有的關鍵破損路段，並在受困社區修建幾所醫院與學校，解決最急迫的人道需求。",
+                        time: "1.5 年",
+                        impact: { funds: -20, trust: 20, dev: 20, rep: 20 },
+                        feedback: "短期內道路通行能力有所提升，孩子們擁有了寬敞的教室，民眾感受到了即時的善意。但整體的出口瓶頸依然頑固，國家發展的「大動脈」仍未打通。"
+                    }
+                ]
+            },
+            {
+                phase: "第一階段：急迫的需求 (1-3年)",
+                title: "突發公共衛生事件與脆弱的屏障",
+                context: "一場急性傳染病正在邊境蔓延。當您走訪當地診所，發現所謂的「衛生中心」只是幾間漏雨的土房，沒有發電機，疫苗無法冷藏，醫生甚至缺乏乾淨的手套。孩子們蜷縮在簡陋的席子上等待救治。缺乏最基礎的醫療設施，讓阿扎尼亞在疾病面前毫無還手之力。",
+                options: [
+                    {
+                        label: "選項 A：派遣醫療隊與物資",
+                        desc: "迅速組織中國專家醫療隊奔赴第一線，帶去移動式方艙醫院與呼吸機。",
+                        time: "3 個月",
+                        impact: { funds: -20, trust: 40, dev: 30, rep: 30 },
+                        feedback: "中國醫生的到來為當地注入了希望。這不僅是物資的贈予，更是對脆弱生命線的實時守護，彰顯了構建人類衛生健康共同體的擔當。"
+                    },
+                    {
+                        label: "選項 B：提供資金由其自行處理",
+                        desc: "向阿扎尼亞衛生部門提供專項資金，由其自行採購國際醫療器材。",
+                        time: "1 個月",
+                        impact: { funds: -15, trust: 20, dev: 10, rep: 10 },
+                        feedback: "資金雖然到帳，但面對國際供應鏈的混亂，缺乏採購能力的當地政府顯得力不聯心。物資遲遲未到，疫情控制效果受限。"
+                    }
+                ]
+            },
+            {
+                phase: "第二階段：能力的提升 (4-7年)",
+                title: "農業技術合作：告別原始耕種",
+                context: "阿扎尼亞的土地肥沃，卻因缺乏灌溉設施和現代農機，農民仍依賴最原始的木犁。一旦天候不佳，數以萬計的家庭便陷入飢荒。您走在田野間，看到成片的荒地因為缺乏技術而閒置。這裡不缺土地，缺的是讓土地「活過來」的技術與管理。",
+                options: [
+                    {
+                        label: "選項 A：技術轉讓與示範中心",
+                        desc: "建立農業技術示範中心，派遣專家培訓農技人員，將雜交水稻與節水灌溉技術留在當地。",
+                        time: "3 年",
+                        impact: { funds: -25, trust: 30, dev: 50, rep: 20 },
+                        feedback: "示範田的產量讓當地農民目瞪口呆。技術的種子在此發芽，阿扎尼亞開始掌握自主解決溫飽的能力，這是最有力的發展支撐。"
+                    },
+                    {
+                        label: "選項 B：持續的人道主義糧食捐贈",
+                        desc: "每年撥款採購中國糧食直接運送至阿扎尼亞，透過救援緩解其飢餓壓力。",
+                        time: "持續性",
+                        impact: { funds: -20, trust: 20, dev: 5, rep: 10 },
+                        feedback: "糧食車隊解決了燃眉之急，但卻讓當地的農業生產更顯消極。這種「輸血式」援助難以解決長期的赤貧與依賴問題。"
+                    }
+                ]
+            },
+            {
+                phase: "第二階段：能力的提升 (4-7年)",
+                title: "職業教育與「魯班工坊」的希望",
+                context: "隨著新鐵路的開通，車站需要維護工程師，港口需要起重機操作員。然而，阿扎尼亞的失業青年們雖然渴望工作，卻因教育資源匱乏，連基礎的機械原理都沒見過。教育的斷層成了發展最大的障礙。您意識到，如果沒有受過培訓的本土勞動力，這座現代化鐵路將永遠是一座昂貴的、由外人運行的孤島。",
+                options: [
+                    {
+                        label: "選項 A：本土化人才培訓",
+                        desc: "建立「魯班工坊」職業學校，引進中國職業教育標準，並資助優秀青年赴華攻讀工程學位。",
+                        time: "4 年",
+                        impact: { funds: -20, trust: 30, dev: 40, rep: 10 },
+                        feedback: "第一批本地工程師穿上制服時，眼中閃爍著自豪的光。這不僅提供了就業，更打破了技術的壟斷，為阿扎尼亞培養了國家的脊樑。",
+                    },
+                    {
+                        label: "選項 B：聘用中國管理團隊運維",
+                        desc: "為了確保鐵路系統的高效與安全，短期內繼續大比例派遣中國管理層進行運維管理。",
+                        time: "即時",
+                        impact: { funds: -10, trust: -5, dev: 10, rep: -10 },
+                        feedback: "雖然運作維持在極高水準，但當地青年感到了被邊緣化的挫折感。這雖是安全的做法，卻犧牲了部分戰略互信。"
+                    }
+                ]
+            },
+            {
+                phase: "第三階段：共同的未來 (8-10年)",
+                title: "能源轉型與脆弱的電力網",
+                context: "工業區的煙囪開始冒煙，但電力供應卻極不穩定。阿扎尼亞的電網是幾十年前鋪設的，經常因為超負荷而跳電，全城陷入漆黑。許多工廠只能自備昂貴且污染嚴重的柴油發電機。在氣候變化威脅下，這座城市急需穩定、乾淨且低成本的能源供應。",
+                options: [
+                    {
+                        label: "選項 A：援助建設太陽能或風能發電站",
+                        desc: "援助建設大型光伏電站與智慧電網，提供清潔能源技術與碳盤查培訓。",
+                        time: "4.5 年",
+                        impact: { funds: -30, trust: 30, dev: 50, rep: 40 },
+                        feedback: "光伏板在陽光下熠熠生輝，穩定電力點亮了萬家燈火。這不僅解決了用電荒，更展現了中國在應對全球氣候挑戰中的領導力。"
+                    },
+                    {
+                        label: "選項 B：興建常規燃煤電廠",
+                        desc: "利用當地豐富的低質煤，興建成本較低、技術成熟的火電廠，快速滿足用電缺口。",
+                        time: "2 年",
+                        impact: { funds: -15, trust: 20, dev: 40, rep: -20 },
+                        feedback: "電力問題雖迅速緩解，則黑煙也隨之而來。在碳中和的國際浪潮下，此舉面臨部分國際組織的壓力，且能源結構略顯落伍。"
+                    }
+                ]
+            },
+            {
+                phase: "第三階段：共同的未來 (8-10年)",
+                title: "深化經貿：從「受援」到「夥伴」",
+                context: "阿扎尼亞已經具備了基礎工業雛形。現在，是時候決定這段關係的終極走向了。是維持傳統的資源採購，讓它繼續作為原材料產地？還是推動產業鏈對接，協助它實現真正的工業化夢想，與中國共同邁向現代化？",
+                options: [
+                    {
+                        label: "選項 A：產業鏈對接與市場開放",
+                        desc: "鼓勵中資製造業投資，開放對阿零關稅市場，構建現代化產業共同體。",
+                        time: "長期發展",
+                        impact: { funds: 10, trust: 40, dev: 60, rep: 20 },
+                        feedback: "阿扎尼亞不再僅僅是資源產地，更有「阿扎尼亞製造」出口全球。這是一場基於平等的跨國夥伴關係，是命運共同體的最佳詮釋。"
+                    },
+                    {
+                        label: "選項 B：維持傳統資源貿易",
+                        desc: "僅維持資源與礦產的高價採購貿易，確保中國資源安全，但不主動推動技術移轉。",
+                        time: "即時收益",
+                        impact: { funds: 20, trust: 10, dev: 10, rep: 0 },
+                        feedback: "短期內雙方收支平衡，獲利穩定。外匯收入雖增，但阿扎尼亞的經濟結構依然單一。"
+                    }
+                ]
+            }
+        ];
+
+        function updateUI() {
+            const stats = ['funds', 'trust', 'dev', 'rep'];
+            stats.forEach(s => {
+                const valElem = document.getElementById(`val-${s}`);
+                if (valElem) valElem.innerText = state[s];
+                const barElem = document.getElementById(`bar-${s}`);
+                if (barElem) {
+                    let percent = Math.min(Math.max(state[s], 0), 100);
+                    barElem.style.width = percent + '%';
+                }
+            });
+        }
+
+        function startGame() {
+            state.funds = 100; state.trust = 20; state.dev = 10; state.rep = 50;
+            state.currentEvent = 0; state.history = []; state.consecutiveDebtPhases = 0;
+            renderEvent();
+        }
+
+        function renderEvent() {
+            if (state.trust < 20 && state.currentEvent > 0) { renderGameOver("信任崩潰", "【戰略互信】低於 20。援助未能轉化為友誼，中非友誼受挫，使命宣告失敗。"); return; }
+            if (state.consecutiveDebtPhases >= 2) { renderGameOver("破產危機", "【援助資金】連續耗盡，資源配置極度不合理，援助計劃被迫終止。"); return; }
+            
+            if (state.currentEvent >= events.length) { renderEndReport(); return; }
+            const event = events[state.currentEvent];
+            const content = document.getElementById('game-content');
+            
+            content.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">${event.phase}</span>
+                        <span class="text-gray-400 text-sm font-bold">任務進度: ${state.currentEvent + 1} / ${events.length}</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 border-l-4 border-red-600 pl-3">${event.title}</h2>
+                    <p class="text-gray-700 mb-8 leading-relaxed text-lg">${event.context}</p>
+                    <div class="grid grid-cols-1 gap-4">
+                        ${event.options.map((opt, idx) => {
+                            const imp = opt.impact;
+                            const impactString = `💰 ${imp.funds >= 0 ? '+' : ''}${imp.funds} | 🤝 | 📈 | 🌐 | ⏱️ ${opt.time}`;
+                            return `
+                            <button onclick="handleChoice(${idx})" class="choice-btn w-full text-left p-5 border-2 border-gray-100 rounded-2xl hover:border-red-500 hover:bg-red-50 transition-all bg-white shadow-sm group">
+                                <div class="font-bold text-red-700 mb-2 flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex items-center">
+                                        <span class="w-8 h-8 rounded-full bg-red-100 text-red-700 flex items-center justify-center mr-3 group-hover:bg-red-600 group-hover:text-white transition-colors">${idx === 0 ? 'A' : 'B'}</span>
+                                        ${opt.label}
+                                    </div>
+                                    <span class="text-[10px] md:text-xs font-mono bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg group-hover:bg-red-100 group-hover:text-red-800 transition-colors flex items-center gap-1">
+                                        ${impactString}
+                                    </span>
+                                </div>
+                                <div class="text-sm text-gray-500 ml-11">${opt.desc}</div>
+                            </button>
+                        `}).join('')}
+                    </div>
+                </div>
+            `;
+            updateUI();
+        }
+
+        function handleChoice(index) {
+            const event = events[state.currentEvent];
+            const choice = event.options[index];
+            Object.keys(choice.impact).forEach(key => { state[key] += choice.impact[key]; });
+            
+            if (state.funds < 0) { state.consecutiveDebtPhases++; } 
+            else { state.consecutiveDebtPhases = 0; }
+
+            const feedbackText = document.getElementById('feedback-text');
+            const feedbackStats = document.getElementById('feedback-stats');
+            feedbackText.innerText = choice.feedback;
+            
+            const getImpactHTML = (key, val) => {
+                const labels = { funds: '資金💰', trust: '互信🤝', dev: '發展📈', rep: '形象🌐' };
+                const color = val >= 0 ? 'text-green-600' : 'text-red-600';
+                const sign = val >= 0 ? '↑' : '↓';
+                return `<span class="${color}">${labels[key]} ${sign}${Math.abs(val)}</span>`;
+            };
+
+            const statsOrder = ['funds', 'trust', 'dev', 'rep'];
+            feedbackStats.innerHTML = statsOrder.map(key => {
+                const val = choice.impact[key] || 0;
+                return getImpactHTML(key, val);
+            }).join(' <span class="text-gray-300 mx-1">|</span> ');
+
+            document.getElementById('feedback-overlay').classList.remove('hidden');
+            state.history.push({ event: event.title, choice: choice.label });
+        }
+
+        function closeFeedback() {
+            document.getElementById('feedback-overlay').classList.add('hidden');
+            state.currentEvent++;
+            renderEvent();
+        }
+
+        function renderGameOver(title, message) {
+            const content = document.getElementById('game-content');
+            content.innerHTML = `
+                <div class="fade-in text-center py-10">
+                    <div class="text-6xl mb-6">⚠️</div>
+                    <h2 class="text-3xl font-bold text-red-700 mb-4">使命終止：${title}</h2>
+                    <p class="text-gray-700 text-lg mb-8 max-w-md mx-auto leading-relaxed">${message}</p>
+                    <button onclick="startGame()" class="bg-gray-800 text-white px-10 py-4 rounded-full font-bold hover:bg-black transition-all shadow-lg">重新思考策略</button>
+                </div>
+            `;
+            updateUI();
+        }
+
+        function renderEndReport() {
+            const content = document.getElementById('game-content');
+            const fundsDeficit = state.funds < 0 ? Math.abs(state.funds) : 0;
+            const score = (state.trust * 1.5) + (state.dev * 1.2) + (state.rep * 1.0) - fundsDeficit;
+            
+            let achievement = { title: "初級外交官", desc: "合格完成。您完成了基本的援助任務。", level: "junior", icon: "📜" };
+            if (score > 450) achievement = { title: "金級傑出外交官：首席命運共同體架構師", desc: "完美結局！實踐了「人類命運共同體」理念。", level: "gold", icon: "🏆" };
+            else if (score > 350) achievement = { title: "銀級外交官：戰略合作專家", desc: "友好對接。中非友誼牢不可破。", level: "silver", icon: "🤝" };
+
+            content.innerHTML = `
+                <div class="fade-in">
+                    <div class="text-center mb-10">
+                        <div class="text-7xl mb-4">${achievement.icon}</div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">外交使命結算報告</h2>
+                        <div class="inline-block px-6 py-2 rounded-full font-bold text-lg shadow-lg text-white badge-${achievement.level}">
+                            ${achievement.title}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <h3 class="text-gray-500 text-xs font-bold uppercase mb-4 tracking-wider">得分細則</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center"><span>戰略互信 (x1.5)</span><span class="font-bold text-blue-600">${state.trust * 1.5}</span></div>
+                                <div class="flex justify-between items-center"><span>發展指數 (x1.2)</span><span class="font-bold text-green-600">${state.dev * 1.2}</span></div>
+                                <div class="flex justify-between items-center"><span>國際形象 (x1.0)</span><span class="font-bold text-purple-600">${state.rep}</span></div>
+                                <div class="flex justify-between items-center border-t-2 pt-3 mt-3 font-bold"><span>總得分</span><span class="text-3xl text-red-600">${Math.round(score)}</span></div>
+                            </div>
+                        </div>
+                        <div class="bg-red-50 p-6 rounded-2xl border border-red-100 flex flex-col justify-center text-center italic text-lg text-red-700">
+                            "${achievement.desc}"
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button onclick="startGame()" class="bg-gray-800 text-white px-12 py-4 rounded-full font-bold hover:bg-black transition-all shadow-lg">再次啟動外交使命</button>
+                    </div>
+                </div>
+            `;
+            updateUI();
+        }
+        updateUI();
+    </script>
+</body>
+</html>
